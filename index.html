@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelEase - Book Your Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: #1a73e8;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1a73e8;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #1557b0;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1a73e8;
+            color: #1a73e8;
+        }
+
+        .btn-outline:hover {
+            background: #1a73e8;
+            color: white;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: #1a73e8;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a73e8;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #1a73e8;
+        }
+
+        .nav-links a.active {
+            color: #1a73e8;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: url('https://www.bpmcdn.com/f/files/kelowna/import/2023-06/32990185_web1_20230612-CPW-20230612-BC-FAMILYTRAVEL5MCT-photo_1.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            position: relative;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        /* Popular Destinations */
+        .destinations {
+            background-color: #f9f9f9;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .destination-info {
+            padding: 20px;
+        }
+
+        .destination-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .destination-info p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        /* Testimonials */
+        .testimonials-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 350px;
+        }
+
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* About Page */
+        .about-hero {
+            background-image: url('https://www.everymundo.com/wp-content/uploads/2019/11/vacation-packages.png');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .about-hero h1 {
+            color: white;
+            font-size: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #1a73e8;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid #1a73e8;
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::after {
+            right: -10px;
+        }
+
+        .right::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 10px;
+            color: #1a73e8;
+        }
+
+        .team-section {
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 20px;
+        }
+
+        .team-info h3 {
+            margin-bottom: 5px;
+        }
+
+        .team-info p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #1a73e8;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #1557b0;
+        }
+
+        /* Services Page */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 20px;
+        }
+
+        .service-info h3 {
+            margin-bottom: 10px;
+            color: #1a73e8;
+        }
+
+        .service-info p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .service-features {
+            margin-bottom: 20px;
+        }
+
+        .service-features li {
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #1a73e8;
+        }
+
+        /* Contact Page */
+        .contact-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form h2 {
+            margin-bottom: 20px;
+            color: #1a73e8;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .form-group textarea {
+            height: 150px;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h2 {
+            margin-bottom: 20px;
+            color: #1a73e8;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-details li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-details i {
+            margin-right: 15px;
+            color: #1a73e8;
+            font-size: 20px;
+        }
+
+        .map {
+            width: 100%;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .map img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .faq-section {
+            margin-top: 50px;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 15px 20px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer.active {
+            max-height: 200px;
+            padding: 0 20px 15px;
+        }
+
+        /* Booking Page */
+        .booking-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .booking-form {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .booking-summary {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .tab-header {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .tab-item.active {
+            color: #1a73e8;
+            border-bottom: 3px solid #1a73e8;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .booking-summary h3 {
+            margin-bottom: 20px;
+            color: #1a73e8;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 20px;
+            border-top: 2px solid #1a73e8;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            animation: modalOpen 0.4s;
+        }
+
+        @keyframes modalOpen {
+            from {
+                opacity: 0;
+                transform: translateY(-60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #1a73e8;
+        }
+
+        .success-icon {
+            color: #4CAF50;
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #1a73e8;
+        }
+
+        .footer-column p,
+        .footer-column li {
+            margin-bottom: 10px;
+            color: #bbb;
+        }
+
+        .footer-column a {
+            color: #bbb;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                margin-top: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .hamburger {
+                display: flex;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item::after {
+                left: 20px;
+            }
+
+            .right {
+                left: 0%;
+            }
+
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">TravelEase</div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#" class="active" id="nav-home">Home</a></li>
+                    <li><a href="#" id="nav-about">About</a></li>
+                    <li><a href="#" id="nav-services">Services</a></li>
+                    <li><a href="#" id="nav-contact">Contact</a></li>
+                    <li><a href="#" id="nav-booking">Book Now</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Content Container -->
+    <main id="page-content">
+        <!-- Home Page Content -->
+        <section id="home-page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Travel Beyond Boundaries</h1>
+                    <p>Experience seamless ticket booking for your journeys across the globe. Flights, trains, buses -
+                        all in one place.</p>
+                    <button class="btn book-now-btn">Book Your Journey</button>
+                </div>
+            </section>
+
+            <!-- Popular Destinations -->
+            <section class="section destinations">
+                <div class="container">
+                    <h2 class="section-title">Popular Destinations</h2>
+                    <div class="destinations-grid">
+                        <div class="destination-card">
+                            <img src="https://media.istockphoto.com/id/635758088/photo/sunrise-at-the-eiffel-tower-in-paris-along-the-seine.jpg?s=612x612&w=0&k=20&c=rdy3aU1CDyh66mPyR5AAc1yJ0yEameR_v2vOXp2uuMM=" alt="Paris">
+                            <div class="destination-info">
+                                <h3>Paris, France</h3>
+                                <p>Experience the city of love and its iconic landmarks.</p>
+                                <button class="btn btn-outline">Explore</button>
+                            </div>
+                        </div>
+                        <div class="destination-card">
+                            <img src="https://media.istockphoto.com/id/517154541/photo/tokyo-japan.jpg?s=612x612&w=0&k=20&c=TPZhDXPOG8OXsQUUD5OhkfyKk0sJWhpUU98Ur9z2r_8=" alt="Tokyo">
+                            <div class="destination-info">
+                                <h3>Tokyo, Japan</h3>
+                                <p>Immerse yourself in this blend of traditional and ultramodern.</p>
+                                <button class="btn btn-outline">Explore</button>
+                            </div>
+                        </div>
+                        <div class="destination-card">
+                            <img src="https://www.travelguide.net/media/new-york.jpeg" alt="New York">
+                            <div class="destination-info">
+                                <h3>New York, USA</h3>
+                                <p>Discover the city that never sleeps and its vibrant culture.</p>
+                                <button class="btn btn-outline">Explore</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="section">
+                <div class="container">
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <div class="testimonials-container">
+                        <div class="testimonial">
+                            <p class="testimonial-text">"TravelEase made booking my family vacation so simple! Their
+                                user-friendly platform and excellent customer service exceeded my expectations."</p>
+                            <div class="testimonial-author">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6XXeXnBqbcP1J_In8jmKYX8WIKj9oUUy5QA&s" alt="Sarah Johnson">
+                                <div class="author-info">
+                                    <h4>Mansi Gupta</h4>
+                                    <p>Family Traveler</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial">
+                            <p class="testimonial-text">"As a frequent business traveler, I need reliability and
+                                efficiency. TravelEase delivers both, making it my go-to booking platform for all my
+                                trips."</p>
+                            <div class="testimonial-author">
+                                <img src="https://media.istockphoto.com/id/635758088/photo/sunrise-at-the-eiffel-tower-in-paris-along-the-seine.jpg?s=612x612&w=0&k=20&c=rdy3aU1CDyh66mPyR5AAc1yJ0yEameR_v2vOXp2uuMM=" alt="Robert Chen">
+                                <div class="author-info">
+                                    <h4>Robert Chen</h4>
+                                    <p>Business Traveler</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial">
+                            <p class="testimonial-text">"The best thing about TravelEase is how they handle changes.
+                                When I needed to reschedule my flight, they made it hassle-free and saved me money!"</p>
+                            <div class="testimonial-author">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLShij5b6ttAQo4gi4EA4aUsGJLmx3eXQyTA&s" alt="Maya Patel">
+                                <div class="author-info">
+                                    <h4>Maya Patel</h4>
+                                    <p>Solo Adventurer</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- About Page Content -->
+        <section id="about-page" style="display: none;">
+            <div class="about-hero">
+                <h1>Our Story</h1>
+            </div>
+            <section class="section">
+                <div class="container">
+                    <div class="timeline">
+                        <div class="timeline-item left">
+                            <div class="timeline-content">
+                                <h3>2010 - The Beginning</h3>
+                                <p>TravelEase was founded with a simple mission: make travel booking accessible to
+                                    everyone. Starting with just a small team of travel enthusiasts, we began
+                                    revolutionizing how people book their journeys.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item right">
+                            <div class="timeline-content">
+                                <h3>2015 - Going Global</h3>
+                                <p>After our initial success in the domestic market, we expanded our services
+                                    internationally, connecting travelers to destinations across six continents.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item left">
+                            <div class="timeline-content">
+                                <h3>2018 - Technology Innovation</h3>
+                                <p>We launched our revolutionary mobile app, bringing the power of TravelEase to users'
+                                    fingertips with enhanced features like real-time updates and personalized
+                                    recommendations.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item right">
+                            <div class="timeline-content">
+                                <h3>2023 - Present Day</h3>
+                                <p>Today, TravelEase serves millions of customers worldwide, continuing to innovate and
+                                    improve the travel booking experience with cutting-edge technology and exceptional
+                                    customer service.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-section">
+                        <h2 class="section-title">Meet Our Team</h2>
+                        <div class="team-grid">
+                            <div class="team-member">
+                                <img src="https://images-na.ssl-images-amazon.com/images/S/amzn-author-media-prod/gg0nalq91p7rihdbatvbmpciv4.jpg" alt="John Smith">
+                                <div class="team-info">
+                                    <h3>John Smith</h3>
+                                    <p>CEO & Founder</p>
+                                    <p>A travel enthusiast with over 20 years of industry experience Lorem ipsum dolor sit..</p>
+                                    <div class="social-links">
+                                        <a href="#"><span>in</span></a>
+                                        <a href="#"><span>tw</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="team-member">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVxFOmV8lwWq8yxyDEUoKilAv47ZN3Xrfu2w&s" alt="Emily Johnson">
+                                <div class="team-info">
+                                    <h3>Emily Johnson</h3>
+                                    <p>Chief Operations Officer</p>
+                                    <p>Former airline executive bringing operational excellence to our services.</p>
+                                    <div class="social-links">
+                                        <a href="#"><span>in</span></a>
+                                        <a href="#"><span>tw</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="team-member">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/MLEE_Headshot_Outside.jpg" alt="Michael Lee">
+                                <div class="team-info">
+                                    <h3>Michael Lee</h3>
+                                    <p>Head of Technology</p>
+                                    <p>Tech innovator focused on creating seamless digital experiences.</p>
+                                    <div class="social-links">
+                                        <a href="#"><span>in</span></a>
+                                        <a href="#"><span>gh</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="team-member">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6K7q9HlliqaeipPJpAVw5FTTPoacIIFb_MQ&s" alt="Sofia Rodriguez">
+                                <div class="team-info">
+                                    <h3>Sofia Rodriguez</h3>
+                                    <p>Customer Experience Director</p>
+                                    <p>Passionate about exceeding customer expectations at every touchpoint.</p>
+                                    <div class="social-links">
+                                        <a href="#"><span>in</span></a>
+                                        <a href="#"><span>tw</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Services Page Content -->
+        <section id="services-page" style="display: none;">
+            <div class="about-hero">
+                <h1>Our Services</h1>
+            </div>
+            <section class="section">
+                <div class="container">
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <img src="https://sa.adanione.com/-/media/Project/Adani-Airport-FAQs-Images-Web/FlightBookingFAQ-App.jpg" alt="Flight Booking">
+                            <div class="service-info">
+                                <h3>Flight Booking</h3>
+                                <p>Find and book flights to destinations worldwide with our extensive airline network.
+                                </p>
+                                <ul class="service-features">
+                                    <li>Real-time flight tracking</li>
+                                    <li>Price alerts and fare comparison</li>
+                                    <li>No hidden fees policy</li>
+                                    <li>24/7 customer support</li>
+                                </ul>
+                                <button class="btn">Book Flight</button>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://www.indiaspend.com/h-upload/2023/04/15/945591-updated-indian-railways-data-1500.webp" alt="Train Booking">
+                            <div class="service-info">
+                                <h3>Train Booking</h3>
+                                <p>Travel in comfort with our extensive train booking options across countries.</p>
+                                <ul class="service-features">
+                                    <li>Reserved seating options</li>
+                                    <li>Multi-city routes available</li>
+                                    <li>Easy cancellation and rebooking</li>
+                                    <li>Mobile tickets for convenience</li>
+                                </ul>
+                                <button class="btn">Book Train</button>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzkU02t3zkgVG_t4AEhoKXbR57jLY7ephRjQ&s" alt="Bus Booking">
+                            <div class="service-info">
+                                <h3>Bus Booking</h3>
+                                <p>Explore local destinations with our reliable bus booking service.</p>
+                                <ul class="service-features">
+                                    <li>City-to-city routes</li>
+                                    <li>Luxury and economy options</li>
+                                    <li>Flexible scheduling</li>
+                                    <li>Real-time bus tracking</li>
+                                </ul>
+                                <button class="btn">Book Bus</button>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://www.seleqtionshotels.com/content/dam/seleqtions/en/in/our-hotels/wow-crest-indore/images/wow-hotel-day.jpg" alt="Hotel Booking">
+                            <div class="service-info">
+                                <h3>Hotel Booking</h3>
+                                <p>Find the perfect accommodation for every budget and preference.</p>
+                                <ul class="service-features">
+                                    <li>Verified accommodations</li>
+                                    <li>Price match guarantee</li>
+                                    <li>Last-minute deals</li>
+                                    <li>User reviews and ratings</li>
+                                </ul>
+                                <button class="btn">Book Hotel</button>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://content.jdmagicbox.com/comp/def_content_category/car-rental-for-agra/360-f-643648825-mrytlbucrwm4mdn6tntjb85koukzb2ro-car-rental-for-agra-4-4p2h4.jpg" alt="Car Rental">
+                            <div class="service-info">
+                                <h3>Car Rental</h3>
+                                <p>Explore your destination with freedom using our car rental service.</p>
+                                <ul class="service-features">
+                                    <li>Wide range of vehicles</li>
+                                    <li>Flexible pick-up and drop-off locations</li>
+                                    <li>Comprehensive insurance options</li>
+                                    <li>No hidden fees</li>
+                                </ul>
+                                <button class="btn">Rent Car</button>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-3Bmw13XUfstHOPE3wKpUEe4U_VO5TaDs4g&s" alt="Vacation Packages">
+                            <div class="service-info">
+                                <h3>Vacation Packages</h3>
+                                <p>Complete travel packages with flights, accommodation, and activities.</p>
+                                <ul class="service-features">
+                                    <li>All-inclusive options</li>
+                                    <li>Customizable itineraries</li>
+                                    <li>Group discounts available</li>
+                                    <li>Local guides and experiences</li>
+                                </ul>
+                                <button class="btn">View Packages</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Contact Page Content -->
+        <section id="contact-page" style="display: none;">
+            <div class="about-hero">
+                <h1>Contact Us</h1>
+            </div>
+            <section class="section">
+                <div class="container">
+                    <div class="contact-section">
+                        <div class="contact-form">
+                            <h2>Send Us a Message</h2>
+                            <form id="contact-form">
+                                <div class="form-group">
+                                    <label for="name">Your Name</label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Your Email</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subject">Subject</label>
+                                    <input type="text" id="subject" name="subject" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Your Message</label>
+                                    <textarea id="message" name="message" required></textarea>
+                                </div>
+                                <button type="submit" class="btn">Send Message</button>
+                            </form>
+                        </div>
+                        <div class="contact-info">
+                            <h2>Contact Information</h2>
+                            <ul class="contact-details">
+                                <li>
+                                    <i>📍</i>
+                                    <div>
+                                        <h4>Address</h4>
+                                        <p>123 Travel Lane, Tourism City, TC 10001</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i>📱</i>
+                                    <div>
+                                        <h4>Phone</h4>
+                                        <p>+1 (555) 123-4567</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i>✉️</i>
+                                    <div>
+                                        <h4>Email</h4>
+                                        <p>support@travelease.com</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i>⏰</i>
+                                    <div>
+                                        <h4>Working Hours</h4>
+                                        <p>Monday - Friday: 9am - 8pm</p>
+                                        <p>Saturday: 10am - 6pm</p>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div class="map">
+                                <img src="/api/placeholder/600/250" alt="Office Location Map">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-section">
+                        <h2 class="section-title">Frequently Asked Questions</h2>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                How do I change or cancel my booking?
+                                <span class="toggle">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                You can change or cancel your booking through your account dashboard. Go to "My
+                                Bookings" and select the booking you wish to modify. Please note that cancellation
+                                policies vary depending on the service provider.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Are there any hidden fees when booking through TravelEase?
+                                <span class="toggle">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                No, at TravelEase we believe in transparent pricing. All mandatory fees are displayed
+                                upfront before you finalize your booking. There are no hidden charges.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                How can I get a receipt for my booking?
+                                <span class="toggle">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Receipts are automatically sent to the email address provided during booking. You can
+                                also download receipts from your account dashboard under "My Bookings."
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Do you offer group booking discounts?
+                                <span class="toggle">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Yes, we offer special rates for group bookings. Please contact our customer service team
+                                with your group size and travel details to receive a customized quote.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What is your refund policy?
+                                <span class="toggle">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Refund policies vary depending on the service provider and fare type. Full details are
+                                provided before you complete your booking. Generally, refundable tickets allow
+                                cancellations up to 24 hours before departure.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Booking Page Content -->
+        <section id="booking-page" style="display: none;">
+            <div class="about-hero">
+                <h1>Book Your Journey</h1>
+            </div>
+            <section class="section">
+                <div class="container">
+                    <div class="booking-container">
+                        <div class="booking-form">
+                            <div class="tab-header">
+                                <div class="tab-item active" data-tab="flights">Flights</div>
+                                <div class="tab-item" data-tab="trains">Trains</div>
+                                <div class="tab-item" data-tab="buses">Buses</div>
+                                <div class="tab-item" data-tab="hotels">Hotels</div>
+                            </div>
+
+                            <div class="tab-content active" id="flights-tab">
+                                <form id="flight-booking-form">
+                                    <div class="booking-grid">
+                                        <div class="form-group">
+                                            <label for="flight-from">From</label>
+                                            <input type="text" id="flight-from" name="flight-from"
+                                                placeholder="City or Airport" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="flight-to">To</label>
+                                            <input type="text" id="flight-to" name="flight-to"
+                                                placeholder="City or Airport" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="flight-depart">Departure Date</label>
+                                            <input type="date" id="flight-depart" name="flight-depart" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="flight-return">Return Date</label>
+                                            <input type="date" id="flight-return" name="flight-return">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="flight-class">Class</label>
+                                            <select id="flight-class" name="flight-class" required>
+                                                <option value="economy">Economy</option>
+                                                <option value="premium">Premium Economy</option>
+                                                <option value="business">Business</option>
+                                                <option value="first">First Class</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="flight-passengers">Passengers</label>
+                                            <select id="flight-passengers" name="flight-passengers" required>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5+</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Search
+                                        Flights</button>
+                                </form>
+                            </div>
+
+                            <div class="tab-content" id="trains-tab">
+                                <form id="train-booking-form">
+                                    <div class="booking-grid">
+                                        <div class="form-group">
+                                            <label for="train-from">From</label>
+                                            <input type="text" id="train-from" name="train-from"
+                                                placeholder="City or Station" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="train-to">To</label>
+                                            <input type="text" id="train-to" name="train-to"
+                                                placeholder="City or Station" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="train-depart">Departure Date</label>
+                                            <input type="date" id="train-depart" name="train-depart" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="train-class">Class</label>
+                                            <select id="train-class" name="train-class" required>
+                                                <option value="standard">Standard</option>
+                                                <option value="first">First Class</option>
+                                                <option value="sleeper">Sleeper</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="train-passengers">Passengers</label>
+                                            <select id="train-passengers" name="train-passengers" required>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5+</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Search
+                                        Trains</button>
+                                </form>
+                            </div>
+
+                            <div class="tab-content" id="buses-tab">
+                                <form id="bus-booking-form">
+                                    <div class="booking-grid">
+                                        <div class="form-group">
+                                            <label for="bus-from">From</label>
+                                            <input type="text" id="bus-from" name="bus-from"
+                                                placeholder="City or Bus Station" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="bus-to">To</label>
+                                            <input type="text" id="bus-to" name="bus-to"
+                                                placeholder="City or Bus Station" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="bus-depart">Departure Date</label>
+                                            <input type="date" id="bus-depart" name="bus-depart" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="bus-class">Class</label>
+                                            <select id="bus-class" name="bus-class" required>
+                                                <option value="standard">Standard</option>
+                                                <option value="premium">Premium</option>
+                                                <option value="luxury">Luxury</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="bus-passengers">Passengers</label>
+                                            <select id="bus-passengers" name="bus-passengers" required>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5+</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Search
+                                        Buses</button>
+                                </form>
+                            </div>
+
+                            <div class="tab-content" id="hotels-tab">
+                                <form id="hotel-booking-form">
+                                    <div class="booking-grid">
+                                        <div class="form-group">
+                                            <label for="hotel-destination">Destination</label>
+                                            <input type="text" id="hotel-destination" name="hotel-destination"
+                                                placeholder="City or Specific Location" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="hotel-checkin">Check-in Date</label>
+                                            <input type="date" id="hotel-checkin" name="hotel-checkin" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="hotel-checkout">Check-out Date</label>
+                                            <input type="date" id="hotel-checkout" name="hotel-checkout" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="hotel-rooms">Rooms</label>
+                                            <select id="hotel-rooms" name="hotel-rooms" required>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4+</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="hotel-guests">Guests</label>
+                                            <select id="hotel-guests" name="hotel-guests" required>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5+</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="hotel-type">Hotel Type</label>
+                                            <select id="hotel-type" name="hotel-type">
+                                                <option value="any">Any</option>
+                                                <option value="budget">Budget</option>
+                                                <option value="mid-range">Mid-range</option>
+                                                <option value="luxury">Luxury</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Search
+                                        Hotels</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="booking-summary">
+                            <h3>Your Booking Summary</h3>
+                            <div class="summary-content">
+                                <div class="summary-item">
+                                    <span>Ticket Type:</span>
+                                    <span id="summary-type">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>From:</span>
+                                    <span id="summary-from">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>To:</span>
+                                    <span id="summary-to">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Date:</span>
+                                    <span id="summary-date">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Passengers/Guests:</span>
+                                    <span id="summary-passengers">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Class/Type:</span>
+                                    <span id="summary-class">-</span>
+                                </div>
+                                <div class="summary-total">
+                                    <span>Estimated Total:</span>
+                                    <span id="summary-total">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>TravelEase</h3>
+                        <p>Your one-stop solution for hassle-free travel booking.</p>
+                        <p>Experience the world with confidence and convenience.</p>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#" class="footer-nav-home">Home</a></li>
+                            <li><a href="#" class="footer-nav-about">About Us</a></li>
+                            <li><a href="#" class="footer-nav-services">Services</a></li>
+                            <li><a href="#" class="footer-nav-contact">Contact</a></li>
+                            <li><a href="#" class="footer-nav-booking">Book Now</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Services</h3>
+                        <ul>
+                            <li><a href="#">Flight Booking</a></li>
+                            <li><a href="#">Train Booking</a></li>
+                            <li><a href="#">Bus Booking</a></li>
+                            <li><a href="#">Hotel Booking</a></li>
+                            <li><a href="#">Car Rental</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Connect With Us</h3>
+                        <ul>
+                            <li><a href="#">Facebook</a></li>
+                            <li><a href="#">Twitter</a></li>
+                            <li><a href="#">Instagram</a></li>
+                            <li><a href="#">LinkedIn</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 TravelEase. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Confirmation Modal -->
+        <div class="modal" id="confirmation-modal">
+            <div class="modal-content">
+                <span class="close-btn" id="close-modal">&times;</span>
+                <div class="success-icon">✓</div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your journey has been booked successfully.</p>
+                <p>A confirmation email has been sent to your email address.</p>
+                <button class="btn" id="modal-ok-btn">OK</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // DOM Elements
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const pageContent = document.getElementById('page-content');
+        const navHome = document.getElementById('nav-home');
+        const navAbout = document.getElementById('nav-about');
+        const navServices = document.getElementById('nav-services');
+        const navContact = document.getElementById('nav-contact');
+        const navBooking = document.getElementById('nav-booking');
+        const homePage = document.getElementById('home-page');
+        const aboutPage = document.getElementById('about-page');
+        const servicesPage = document.getElementById('services-page');
+        const contactPage = document.getElementById('contact-page');
+        const bookingPage = document.getElementById('booking-page');
+        const bookNowBtn = document.querySelector('.book-now-btn');
+        const footerNavLinks = document.querySelectorAll('.footer-nav-home, .footer-nav-about, .footer-nav-services, .footer-nav-contact, .footer-nav-booking');
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        const tabItems = document.querySelectorAll('.tab-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const flightForm = document.getElementById('flight-booking-form');
+        const trainForm = document.getElementById('train-booking-form');
+        const busForm = document.getElementById('bus-booking-form');
+        const hotelForm = document.getElementById('hotel-booking-form');
+        const contactForm = document.getElementById('contact-form');
+        const modal = document.getElementById('confirmation-modal');
+        const closeModal = document.getElementById('close-modal');
+        const modalOkBtn = document.getElementById('modal-ok-btn');
+
+        // Summary elements
+        const summaryType = document.getElementById('summary-type');
+        const summaryFrom = document.getElementById('summary-from');
+        const summaryTo = document.getElementById('summary-to');
+        const summaryDate = document.getElementById('summary-date');
+        const summaryPassengers = document.getElementById('summary-passengers');
+        const summaryClass = document.getElementById('summary-class');
+        const summaryTotal = document.getElementById('summary-total');
+
+        // Toggle mobile menu
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            homePage.style.display = 'none';
+            aboutPage.style.display = 'none';
+            servicesPage.style.display = 'none';
+            contactPage.style.display = 'none';
+            bookingPage.style.display = 'none';
+
+            // Show selected page
+            document.getElementById(pageId).style.display = 'block';
+
+            // Update active nav link
+            navHome.classList.remove('active');
+            navAbout.classList.remove('active');
+            navServices.classList.remove('active');
+            navContact.classList.remove('active');
+            navBooking.classList.remove('active');
+
+            // Add active class to current nav
+            if (pageId === 'home-page') {
+                navHome.classList.add('active');
+            } else if (pageId === 'about-page') {
+                navAbout.classList.add('active');
+            } else if (pageId === 'services-page') {
+                navServices.classList.add('active');
+            } else if (pageId === 'contact-page') {
+                navContact.classList.add('active');
+            } else if (pageId === 'booking-page') {
+                navBooking.classList.add('active');
+            }
+
+            // Close mobile menu after navigation
+            navLinks.classList.remove('active');
+
+            // Scroll to top of page
+            window.scrollTo(0, 0);
+        }
+
+        // Navigation event listeners
+        navHome.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('home-page');
+        });
+
+        navAbout.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('about-page');
+        });
+
+        navServices.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('services-page');
+        });
+
+        navContact.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('contact-page');
+        });
+
+        navBooking.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('booking-page');
+        });
+
+        // Book Now button on hero section
+        bookNowBtn.addEventListener('click', () => {
+            showPage('booking-page');
+        });
+
+        // Footer navigation
+        footerNavLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                if (link.classList.contains('footer-nav-home')) {
+                    showPage('home-page');
+                } else if (link.classList.contains('footer-nav-about')) {
+                    showPage('about-page');
+                } else if (link.classList.contains('footer-nav-services')) {
+                    showPage('services-page');
+                } else if (link.classList.contains('footer-nav-contact')) {
+                    showPage('contact-page');
+                } else if (link.classList.contains('footer-nav-booking')) {
+                    showPage('booking-page');
+                }
+            });
+        });
+
+        // FAQ toggle
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const toggle = question.querySelector('.toggle');
+
+                if (answer.classList.contains('active')) {
+                    answer.classList.remove('active');
+                    toggle.textContent = '+';
+                } else {
+                    // Close all other answers
+                    document.querySelectorAll('.faq-answer').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    document.querySelectorAll('.toggle').forEach(item => {
+                        item.textContent = '+';
+                    });
+
+                    answer.classList.add('active');
+                    toggle.textContent = '-';
+                }
+            });
+        });
+
+        // Booking Tab functionality
+        tabItems.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                tabItems.forEach(item => item.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+
+                // Add active class to current tab
+                tab.classList.add('active');
+                const tabContentId = `${tab.dataset.tab}-tab`;
+                document.getElementById(tabContentId).classList.add('active');
+
+                // Update summary type
+                summaryType.textContent = tab.textContent;
+
+                // Reset other summary fields
+                summaryFrom.textContent = '-';
+                summaryTo.textContent = '-';
+                summaryDate.textContent = '-';
+                summaryPassengers.textContent = '-';
+                summaryClass.textContent = '-';
+                summaryTotal.textContent = '-';
+            });
+        });
+
+        // Form validation and submission
+        function validateFormInputs(form) {
+            const inputs = form.querySelectorAll('input, select');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                if (input.hasAttribute('required') && !input.value) {
+                    input.style.borderColor = 'red';
+                    isValid = false;
+                } else {
+                    input.style.borderColor = '#ddd';
+                }
+
+                // Check if date is in the future for departure dates
+                if (input.type === 'date' && input.value) {
+                    const selectedDate = new Date(input.value);
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+
+                    if (selectedDate < today && (input.id.includes('depart') || input.id.includes('checkin'))) {
+                        input.style.borderColor = 'red';
+                        isValid = false;
+                        alert('Please select a future date for departure/check-in');
+                    }
+                }
+
+                // Check if return date is after departure date
+                if (input.id === 'flight-return' && input.value) {
+                    const departDate = new Date(document.getElementById('flight-depart').value);
+                    const returnDate = new Date(input.value);
+
+                    if (returnDate < departDate) {
+                        input.style.borderColor = 'red';
+                        isValid = false;
+                        alert('Return date must be after departure date');
+                    }
+                }
+
+                // Check if checkout date is after checkin date
+                if (input.id === 'hotel-checkout' && input.value) {
+                    const checkinDate = new Date(document.getElementById('hotel-checkin').value);
+                    const checkoutDate = new Date(input.value);
+
+                    if (checkoutDate <= checkinDate) {
+                        input.style.borderColor = 'red';
+                        isValid = false;
+                        alert('Check-out date must be after check-in date');
+                    }
+                }
+            });
+
+            return isValid;
+        }
+
+        // Update booking summary
+        function updateSummary(formData) {
+            summaryFrom.textContent = formData.from || '-';
+            summaryTo.textContent = formData.to || '-';
+            summaryDate.textContent = formatDate(formData.date) || '-';
+            summaryPassengers.textContent = formData.passengers || '-';
+            summaryClass.textContent = formData.class || '-';
+
+            // Calculate an estimated total based on inputs
+            let total = 0;
+
+            // Basic price calculation logic (simplified for demo purposes)
+            if (formData.type === 'Flights') {
+                const basePrice = 150;
+                const classMultiplier = formData.class === 'Economy' ? 1 :
+                    formData.class === 'Premium Economy' ? 1.5 :
+                        formData.class === 'Business' ? 2.5 : 3.5;
+                total = basePrice * parseInt(formData.passengers) * classMultiplier;
+            } else if (formData.type === 'Trains') {
+                const basePrice = 50;
+                const classMultiplier = formData.class === 'Standard' ? 1 :
+                    formData.class === 'First Class' ? 1.8 : 2.2;
+                total = basePrice * parseInt(formData.passengers) * classMultiplier;
+            } else if (formData.type === 'Buses') {
+                const basePrice = 25;
+                const classMultiplier = formData.class === 'Standard' ? 1 :
+                    formData.class === 'Premium' ? 1.5 : 2;
+                total = basePrice * parseInt(formData.passengers) * classMultiplier;
+            } else if (formData.type === 'Hotels') {
+                const basePrice = 100;
+                const typeMultiplier = formData.class === 'Budget' ? 0.7 :
+                    formData.class === 'Mid-range' ? 1 :
+                        formData.class === 'Luxury' ? 2 : 1;
+                // For hotels, calculate number of nights
+                const checkinDate = new Date(formData.checkIn);
+                const checkoutDate = new Date(formData.checkOut);
+                const nights = Math.ceil((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
+
+                total = basePrice * parseInt(formData.guests) * typeMultiplier * nights;
+            }
+
+            summaryTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        // Flight booking form submission
+        flightForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!validateFormInputs(flightForm)) return;
+
+            const formData = {
+                type: 'Flights',
+                from: document.getElementById('flight-from').value,
+                to: document.getElementById('flight-to').value,
+                date: document.getElementById('flight-depart').value,
+                return: document.getElementById('flight-return').value,
+                passengers: document.getElementById('flight-passengers').value,
+                class: document.getElementById('flight-class').options[document.getElementById('flight-class').selectedIndex].text
+            };
+
+            updateSummary(formData);
+            showConfirmationModal();
+        });
+
+        // Train booking form submission
+        trainForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!validateFormInputs(trainForm)) return;
+
+            const formData = {
+                type: 'Trains',
+                from: document.getElementById('train-from').value,
+                to: document.getElementById('train-to').value,
+                date: document.getElementById('train-depart').value,
+                passengers: document.getElementById('train-passengers').value,
+                class: document.getElementById('train-class').options[document.getElementById('train-class').selectedIndex].text
+            };
+
+            updateSummary(formData);
+            showConfirmationModal();
+        });
+
+        // Bus booking form submission
+        busForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!validateFormInputs(busForm)) return;
+
+            const formData = {
+                type: 'Buses',
+                from: document.getElementById('bus-from').value,
+                to: document.getElementById('bus-to').value,
+                date: document.getElementById('bus-depart').value,
+                passengers: document.getElementById('bus-passengers').value,
+                class: document.getElementById('bus-class').options[document.getElementById('bus-class').selectedIndex].text
+            };
+
+            updateSummary(formData);
+            showConfirmationModal();
+        });
+
+        // Hotel booking form submission
+        hotelForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!validateFormInputs(hotelForm)) return;
+
+            const formData = {
+                type: 'Hotels',
+                from: 'N/A',
+                to: document.getElementById('hotel-destination').value,
+                checkIn: document.getElementById('hotel-checkin').value,
+                checkOut: document.getElementById('hotel-checkout').value,
+                date: document.getElementById('hotel-checkin').value,
+                guests: document.getElementById('hotel-guests').value,
+                class: document.getElementById('hotel-type').options[document.getElementById('hotel-type').selectedIndex].text
+            };
+
+            updateSummary(formData);
+            showConfirmationModal();
+        });
+
+        // Contact form submission
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!validateFormInputs(contactForm)) return;
+
+            // Show success message
+            alert('Thank you for your message. We will get back to you soon!');
+            contactForm.reset();
+        });
+
+        // Show confirmation modal
+        function showConfirmationModal() {
+            modal.style.display = 'flex';
+        }
+
+        // Close the modal
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Modal OK button
+        modalOkBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+            // Reset forms after booking
+            flightForm.reset();
+            trainForm.reset();
+            busForm.reset();
+            hotelForm.reset();
+        });
+
+        // Close modal if clicked outside
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Set minimum dates for all date inputs to today
+        function setMinDates() {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+
+            dateInputs.forEach(input => {
+                input.min = today;
+            });
+        }
+
+        // Add animations for destination cards
+        function animateDestinationCards() {
+            const cards = document.querySelectorAll('.destination-card');
+
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+                card.classList.add('animate');
+            });
+        }
+
+        // Initialize functions when DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Show home page by default
+            showPage('home-page');
+
+            // Set minimum dates for date inputs
+            setMinDates();
+
+            // Animate destination cards
+            animateDestinationCards();
+
+            // Add hover effect to service cards
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.classList.add('hover');
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.classList.remove('hover');
+                });
+            });
+
+            // Add event listeners to destination 'Explore' buttons
+            const exploreButtons = document.querySelectorAll('.destination-card .btn-outline');
+            exploreButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Get destination name from the parent card
+                    const destinationName = button.closest('.destination-card').querySelector('h3').textContent.split(',')[0];
+
+                    // Navigate to booking page and pre-fill destination
+                    showPage('booking-page');
+
+                    // Select Flights tab by default
+                    tabItems.forEach(tab => tab.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    const flightsTab = document.querySelector('.tab-item[data-tab="flights"]');
+                    flightsTab.classList.add('active');
+                    document.getElementById('flights-tab').classList.add('active');
+
+                    // Pre-fill the destination
+                    document.getElementById('flight-to').value = destinationName;
+
+                    // Update summary
+                    summaryType.textContent = 'Flights';
+                    summaryTo.textContent = destinationName;
+                });
+            });
+
+            // Initialize FAQ section (close all answers by default)
+            document.querySelectorAll('.faq-answer').forEach(answer => {
+                answer.classList.remove('active');
+            });
+        });
+
+        // Window resize event (for responsive adjustments)
+        window.addEventListener('resize', () => {
+            // Close mobile menu on window resize
+            if (window.innerWidth > 768) {
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>
